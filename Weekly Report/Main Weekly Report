@@ -1,0 +1,246 @@
+************* Première semaine : 06/10/25 au 10/10/25 *************
+
+***** Compréhension du projet *****
+
+- Contexte général
+
+Le projet est une suite du travail effectué l'année passée sur le "Fuzzing de pile protocolaire IoT", mais avec une mutation du protocole en cible :
+
+Anciennement : Bluetooth Low Energy (BLE)
+
+Aujourd'hui : MAVLink (protocole de communication drone)
+
+- Objectif principal
+
+L'implémentation de methods de fuzzing radio guidée par intelligence artificielle/LLM dans protocol MAVLink pour trouver des bugs et vulnérabilités dans communications drone.
+
+Protocole MAVLink
+
+Nature : Protocole série point-à-point pour communication véhicules/stations sol
+
+Architecture : Structured messages (System ID + Component ID + Message ID + Data)
+
+Volume : 263 bytes (version v1) ou 280 bytes (version v2)
+
+- Caractéristiques
+
+Livraison non garantie des messages
+
+Peut fonctionner sur divers supports (WiFi, radio 900MHz, 2.4GHz, etc.)
+
+Messages déterminés dans common.xml et ardupilot.xml
+
+Hiérarchie de messages (HEARTBEAT, commandes, télémétrie, etc.)
+
+Infrastructure drone (Setup)
+
+Autopilot : Pixhawk avec firmware ArduPilot
+
+Modem : Simpulse SL200 ou DTC BluSDR (2.4GHz, option chiffrement AES128/256)
+
+Télécommande : Siyi MK15 (5GHz)
+
+Base Station : Mission Planner (planification via WiFi)
+
+Communication : MAVLink pour contrôle et télémétrie
+
+Apport des LLM au fuzzing
+Selon les travaux de Bassem Makkie sur BLE :
+
+Extraction de spécifications : Extraction automatique des documents de protocole
+
+Génération de seeds : Création d’un corpus de messages initiaux
+
+Guidage intelligent : Exploration des états et découverte de nouvelles branches
+
+Analyse de réponses : Détection d’anomalies et de séquences pertinentes
+
+***** Réalisation du projet *****
+
+Phase 1 : État de l’art et spécifications
+
+Étude approfondie du protocole MAVLink
+
+Analyse de la documentation technique (common.xml, ardupilot.xml)
+
+Étude de l’architecture des messages et des états
+
+Évaluation des mécanismes de sécurité (AES, authentification)
+
+Analyse des travaux existants
+
+Adaptation du fuzzer BLE de Loïc Amagli
+
+Techniques LLM de Bassem Makkie (ChatAFL, LLMIF)
+
+Revue de l’état de l’art du fuzzing de protocoles réseau
+
+Modèle de menace
+
+Identification des attaques possibles sur MAVLink
+
+Étude des vecteurs d’attaque (injection, déni de service, spoofing)
+
+Phase 2 : Conception du fuzzer
+
+Architecture du banc de test
+
+Adaptation du setup BLE vers MAVLink
+
+Configuration du Raspberry Pi avec dongle/modem
+
+Connexion avec l’autopilote Pixhawk
+
+Design du fuzzer
+
+Extraction automatique des spécifications MAVLink via LLM
+
+Génération de messages valides et malformés
+
+Gestion des états du protocole (machine à états)
+
+Stratégies de mutation inspirées d’AFL/ChatAFL
+
+Intégration LLM
+
+Choix du modèle (GPT-3.5-turbo ou GPT-4o)
+
+Rédaction de prompts pour l’extraction de spécifications
+
+Création de prompts pour la génération de seeds
+
+Élaboration de prompts d’analyse des réponses
+
+Phase 3 : Implémentation
+
+Développement du fuzzer de base
+
+Parser MAVLink (Python/WHAD ou framework dédié)
+
+Encodeur/décodeur de messages
+
+Envoi/réception sur modem
+
+Intégration du guidage LLM
+
+Module d’extraction de spécifications
+
+Générateur de test cases
+
+Détecteur d’anomalies
+
+Monitoring et logging
+
+Capture et enregistrement des réponses
+
+Détection de crashs
+
+Calcul de métriques de couverture
+
+Phase 4 : Tests et validation 
+
+Campagne de fuzzing
+
+Tests sur Pixhawk réel et sur simulateur (SITL)
+
+Comparaison des résultats avec et sans LLM
+
+Analyse des résultats
+
+Vulnérabilités découvertes
+
+Performances observées
+
+Efficacité du guidage LLM
+
+Phase 5 : Restitution
+
+Rédaction du rapport final
+
+Préparation de la présentation
+
+Production de la documentation technique
+
+***** Cahier des charges *****
+
+I. Développement d'un fuzzer de protocole MAVLink guidé par LLM pour la détection de vulnérabilités dans les communications de drones.
+
+1. Objectif principal : Détection de bug/vulnérabilité dans des implémentations MAV
+2. Seconde cible : Mettre en évidence le contribue des LLM au fuzzing de protocoles réseau
+
+3. Objectif tertiaire : Propose un framework réutilisable et extensible
+
+- Exigences fonctionnels
+
+EF1 - Extraction de spécifications
+
+* Le systeme devra exploser ces structures de messages MAVLink à partir de la documentation (XML) à automate
+
+* Sortie sous un format : JSON machine-readable
+* Couverture : messages de common.xml et ardupilot.xml
+
+EF2 - Test cases generation
+
+* Générer des messages MAVLink valables et non valables
+* Both version supports (MAVLink v1 and v2)
+
+* Mutations : flip bit, values injection limites, sequential changes
+
+EF3 - Management d'états
+* Modelling the protocol MAVLink's machine à états
+
+* Honor sequences legitimate (e.g., HEARTBEAT before issuing commands)
+
+* Détection de transition anormale
+
+EF4 - Guidage par LLM
+
+* Augmentation du corpus de seed enrichment
+
+* Issue des plateaux des états
+* Détection des chaînes de messages douteux
+
+EF5 - Kommunikasjon
+
+* DDC pour Simpulse SL200 et/ou DTC BluSDR support
+* Communicate with Pixhawk through MAVLink
+
+* Enregistrement de tous les interactions
+
+EF6 - Monitoring
+
+* Détective de collisions de l'autopilot
+
+* Métriques : coverage des états, ratio de messages acceptables, bugsabilité identifiée
+
+* Généré de rapports
+
+- Exigences non-fonctionnels
+
+ENF1 - Performance
+
+* Generated test cases : < 1s per message
+
+* LLM Requests : Use GPT-3.5-turbo to reduce cost * Fuzzing campagne : à au moins 1000 messages/heure 
+
+ENF2 - Safety Isolation du système sous test
+
+* No risk onto real hardware (use SITL simulator whenever possible) 
+
+* Injecton protection in LLM prompts 
+
+ENF3 - Mainten
+
+* Code module Python 
+
+* Dossiers de réussite de tests
+
+* Unit tests pour des fonctionnements critiques 
+
+ENF4 - Portabilité 
+
+* Compatible Linux (Raspberry Pi / Armbian) 
+
+* Dénominations through requirements.txt 
+
+* Abstraction pour un support de différents modems
