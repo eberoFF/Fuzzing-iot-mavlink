@@ -1,0 +1,30 @@
+PHASE 1 : État de l'art et spécifications
+├─ Étude MAVLink          [███████]
+├─ Analyse travaux        [████████]
+└─ Modèle menace          [██████]
+                                      ↓l1 (Sem 3)
+
+PHASE 2 : Conception
+├─ Archi banc test              [██████]
+├─ Design fuzzer                [████████]
+└─ Design intégration LLM           [█████████]
+                                          ↓l2 (Sem 6)
+
+PHASE 3 : Implémentation
+├─ Fuzzer de base                     [████████████]
+├─ Intégration LLM                         [██████████]
+└─ Monitoring/logging                          [████████]
+
+PHASE 4 : Tests
+├─ Campagne fuzzing                                [████████]
+└─ Analyse résultats                                   [██████]
+
+PHASE 5 : Restitution
+├─ Rapport final                                         [██████]
+└─ Présentation                                              [████]
+                                                                  ↓l3/l4
+                                                                  Livrables :
+l1 (S3)  : Rapport intermédiaire + retro-planning + specs
+l2 (S6)  : Présentation intermédiaire
+l3 (S13) : Rapport final
+l4 (S14) : Présentation finale
