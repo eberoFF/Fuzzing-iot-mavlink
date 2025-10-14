@@ -34,16 +34,19 @@ Ce projet consiste à étendre les travaux existants sur le fuzzing radio des ob
  |  |-- 📊 Fuzzing_-_vulnerability_discovery_process.pdf 
  |  |-- 📊 TO DO
  |  |-- 📊 TO DO
+ |
  |-- 📂 Documents utiles
  |  |-- 📔 BluSDR-6-BluSDR-Module.pdf
  |  |-- 📔 SL200_datasheet_2021.pdf
  |  |-- 📔 Security_Analysis_of_the_Drone_Communication.pdf
+ |
  |-- 📂 Weekly Report
  |  |-- 📄 Main Weekly Report
  |  |-- 📂 Weekly Report 1
  |  |-- 📂 Weekly Report 2
  |  |-- 📂 Weekly Report 3
  |  |-- 📂 Weekly Report 4
+ |
  |-- 📂 Image (TO DO)
  |-- 📂 Outils (TO DO)
  |-- 📖 README.md
@@ -60,10 +63,10 @@ Ce projet consiste à étendre les travaux existants sur le fuzzing radio des ob
 
 ### Livrables Principaux
 
-- **L1** (25/10/2025) : Rapport intermédiaire avec spécifications
-- **L2** (15/11/2025) : Présentation intermédiaire
-- **L3** (10/01/2026) : Rapport final
-- **L4** (20/01/2026) : Présentation finale
+- **L1** (18/10/2025) : Rapport intermédiaire avec spécifications
+- **L2** (03/11/2025) : Présentation intermédiaire
+- **L3** (19/12/2025) : Rapport final
+- **L4** (09/01/2026) : Présentation finale
 
 ### Échéances Clés
 
