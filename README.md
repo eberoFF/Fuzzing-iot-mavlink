@@ -29,7 +29,24 @@ Ce projet consiste à étendre les travaux existants sur le fuzzing radio des ob
 
 ## 🏗️ Architecture du Projet
 
-TO DO
+📂 pro2102j-fuzzing-de-pile-protocolaire-iot
+ |-- 📂 Diagramme de flux
+ |  |-- 📊 Fuzzing_-_vulnerability_discovery_process.pdf 
+ |  |-- 📊 TO DO
+ |  |-- 📊 TO DO
+ |-- 📂 Documents utiles
+ |  |-- 📔 BluSDR-6-BluSDR-Module.pdf
+ |  |-- 📔 SL200_datasheet_2021.pdf
+ |  |-- 📔 Security_Analysis_of_the_Drone_Communication.pdf
+ |-- 📂 Weekly Report
+ |  |-- 📄 Main Weekly Report
+ |  |-- 📂 Weekly Report 1
+ |  |-- 📂 Weekly Report 2
+ |  |-- 📂 Weekly Report 3
+ |  |-- 📂 Weekly Report 4
+ |-- 📂 Image (TO DO)
+ |-- 📂 Outils (TO DO)
+ |-- 📖 README.md
 
 ## 🛠️ Technologies Utilisées
 
@@ -69,7 +86,7 @@ TO DO
 
 ## 📚 Documentation
 
-- [État de l'art existant] TO DO
+- [État de l'art existant] ✅
 - [Spécifications techniques] TO DO
 - [Guide d'utilisation] TO DO
 - [Rapports hebdomadaires](weekly_reports/)
@@ -94,4 +111,4 @@ Ce projet est réalisé dans le cadre académique de l'Université Bretagne Sud.
 
 ---
 
-*Dernière mise à jour : 8 Octobre 2025*
+*Dernière mise à jour : 14 Octobre 2025*
