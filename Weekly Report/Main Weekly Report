@@ -244,3 +244,198 @@ ENF4 - Portabilité
 * Dénominations through requirements.txt 
 
 * Abstraction pour un support de différents modems
+
+************* Deuxième semaine : 13/10/2025 au 17/10/2025 *************
+***** Résumé court *****
+Semaine consacrée à approfondir les connaissances sur le protocole MAVLink, stabiliser l’infrastructure logicielle (repo GitLab, environnement Python), et lancer la phase d’extraction de spécifications assistée par LLM. Prototype initial : génération JSON de quelques messages MAVLink (HEARTBEAT, COMMAND_LONG, REQUEST_DATA_STREAM) et test basique local (SITL/MAVProxy). README du projet nettoyé et README amélioré commité. Planning GANTT mis à jour.
+
+***** Ce que j'ai compris / assimilé cette semaine *****
+
+* MAVLink est confirmé comme protocole cible : messages structurés (SystemID, ComponentID, MsgID, payload), contraintes de longueur (v1: ≤263 B, v2: ≤280 B), et fort couplage aux flux heartbeat/command.
+* Points importants pour le fuzzing MAVLink :
+
+la nature non-fiable (no guarantee delivery) impose des boucles de vérification et un timeout/ack strategy dans le fuzzer ;
+certaines commandes (ex. arm/disarm, mission upload) sont sensibles : en tests physiques il faudra les neutraliser (SITL ou modes safe) ;
+l’extraction automatique des messages depuis common.xml/arudpilot.xml + LLM est une voie prometteuse pour création d’un corpus structuré.
+
+
+* Choix techniques validés (provisoires) :
+
+Parser MAVLink : pymavlink (Python) pour encoder/décoder messages.
+Simulation : SITL / MAVProxy / Mission Planner pour tests sûrs avant matériel réel.
+LLM workflow : GPT-4o pour extraction « one-shot » de grammars, GPT-3.5-turbo pour usages fréquents (seed gen, suggestions) pour optimiser coût/latence.
+
+
+
+***** Réalisations détaillées (tâches complètes) *****
+
+1. Gouvernance & dépôt
+
+
+* Création / nettoyage du dépôt GitLab (structure initiale) :
+
+dossier Weekly Reports prêt et README mis à jour (version améliorée du README.md fournie).
+ajout d’un requirements.txt minimal (pymavlink, requests, beautifulsoup4, openai, scapy).
+
+
+* Commit(s) : README amélioré + structure de repo.
+
+
+1. Environnement & outils
+
+
+* Mise en place d’un environnement virtuel Python et installation des dépendances de base (pymavlink, bs4, requests, scapy).
+* Installation et test de MAVProxy / SITL local (contrôle via MAVProxy pour tests hors-matériel).
+
+
+1. Étude & documentation
+
+
+* Lecture approfondie de : common.xml, ardupilot.xml, pages MAVLink Basics (ArduPilot), et le papier recommandé sur fuzzing MAVLink.
+* Synthèse des messages critiques pour fuzzing : HEARTBEAT, REQUEST_DATA_STREAM, COMMAND_LONG, SET_MODE, MISSION_ITEM / MISSION_CLEAR, PARAM_SET/REQUEST.
+
+
+1. Prototype d’extraction specs via LLM
+
+
+* Écriture de prompts types pour extraire la structure des messages MAVLink (champ, type, taille, contraintes) à partir de common.xml.
+* Test LLM : extraction machine-readable (JSON schema) pour 3 messages :
+
+HEARTBEAT (fields: type, autopilot, base_mode, custom_mode, system_status)
+COMMAND_LONG (fields: command, param1..param7, target_system, target_component, confirmation)
+REQUEST_DATA_STREAM (fields: target_system, target_component, req_stream_id, req_message_rate, start_stop)
+
+
+* Résultat : JSONs initiaux produits et stockés dans docs/specs-extracted/ (prototype, non exhaustif).
+
+Exemple (extrait simplifié) :
+{ "HEARTBEAT": { "fields": [{"name":"type","type":"uint8"}, {"name":"autopilot","type":"uint8"}, ...] } }
+
+
+
+
+1. Génération & envoi de messages test (SITL)
+
+
+* Utilisation de pymavlink pour construire un HEARTBEAT et un REQUEST_DATA_STREAM et les envoyer à une instance SITL via MAVProxy.
+* Observations : SITL répond correctement ; échanges visibles dans MAVProxy logs (preuve qu’encodage/décodeur OK).
+
+
+1. Début de la conception du module "SpecExtractor"
+
+
+* Première version du script qui :
+
+prend en entrée un message XML (ou texte extrait)
+utilise prompts LLM pour renvoyer un JSON structuré (champ, type, contraintes)
+
+
+* Ce module est en /tools/spec_extractor/ dans le repo (prototype).
+
+
+1. README et documentation
+
+
+* README.md du projet amélioré (structure, objectifs, planification, installation de base) et pushé.
+* Ajout d’un fichier docs/quickstart.md (comment lancer SITL + exemple pymavlink).
+
+***** Artefacts produits / fichiers créés *****
+
+* repo/
+
+README.md (version améliorée)
+requirements.txt (initial)
+docs/specs-extracted/HEARTBEAT.json (prototype)
+docs/specs-extracted/COMMAND_LONG.json (prototype)
+tools/spec_extractor/spec_extractor.py (prompting + post-processing prototype)
+docs/quickstart.md
+weekly_reports/weekly_report_2025-10-17.md (cette version)
+
+
+
+***** Tests & résultats *****
+
+* Test SITL : envoi d’un HEARTBEAT construit via pymavlink → réceptions OK.
+* Vérification JSON extraits par LLM : structure logique, mais nécessite normalisation (types, ranges) et mapping vers pymavlink field names.
+* Aucun crash matériel (tests faits sur SITL, pas de drone réel) — respect de la consigne sécurité.
+
+***** Problèmes rencontrés / Blockers *****
+
+1. Mapping noms de champs LLM ↔ pymavlink : le LLM produit des noms compréhensibles mais pas toujours alignés avec les noms API de pymavlink. Nécessite une étape de normalisation et une table de correspondance automatisée. (Workaround : post-processing script).
+2. Coût / latence LLM : extraction one-shot avec GPT-4o OK ; pour itérations fréquentes, coût (API) non négligeable. Solution envisagée : GPT-4o pour extraction initiale puis GPT-3.5 pour runtime.
+3. Support matériel radio (Simpulse / DTC) non encore fixé : besoin de valider quel modem sera utilisé en pratique (impacte l’interface radio).
+4. Partie mutation/stratégie AFL-like pas encore implémentée — priorité à la spec + generation de seeds.
+
+***** Mesures prises pour réduire les blocages *****
+
+* Implémentation d’un script de normalisation (heuristique) pour aligner noms LLM → pymavlink (prototype dans tools/).
+* Plan : faire extraction complète des messages prioritaires (HEARTBEAT, COMMAND_LONG, MISSION_*) en local, construire table mapping, puis lancer intégration mutation + fuzzer.
+* Contacter l’encadrant (pour confirmation modem à utiliser) — e-mail envoyé (copie à garder dans GitLab issues).
+
+***** Plan d’actions / objectifs pour la semaine prochaine (20/10/25 - 24/10/25) *****
+Priorités :
+
+1. Finaliser l’extraction et la normalisation des spécifications MAVLink pour ~15 messages prioritaires (HEARTBEAT, COMMAND_, MISSION_, PARAM_*).
+2. Implémenter la couche d’abstraction message → pymavlink (création automatique des constructeurs à partir du JSON).
+3. Début d’un module de génération de seeds (structure-aware) : générer seeds valides + quelques malformations contrôlées (valeurs limites, types erronés).
+4. Valider modem cible avec l’encadrant et écrire interface modem prototype (si accès matériel).
+5. Écrire L1 (livrable intermédiaire) : rédaction du rapport intermédiaire (contexte, modèle de menace, cahier des charges fonctionnel/technique, retro-planning). Prévoir que ce livrable soit lisible et concise (quelques pages).
+6. Mettre en place issues GitLab et tracker des tâches.
+
+Livrables prévus la semaine prochaine :
+
+* Docs : docs/specs-extracted/ (completion partielle)
+* Code : tools/spec_extractor (v1 → v1.1), tools/normalizer, prototype seed generator
+* Draft L1 (rapport intermédiaire) à déposer sur GitLab
+
+***** Temps passé (estimation) *****
+(heures approximatives sur la semaine)
+
+* Lecture & synthèse MAVLink / articles : 8 h
+* Mise en place environnement & SITL : 6 h
+* Écriture / tests spec_extractor prompts + post-processing : 10 h
+* Tests pymavlink (encoding/envoi SITL) : 4 h
+* README + docs + tâches GitLab : 4 h
+Total semaine : ~32 h
+
+***** Risques identifiés & mesures d'atténuation *****
+
+1. Risque : usage d’API LLM coûteux si sur-utilisé en boucle.
+
+Mitigation : extraction initiale (GPT-4o) + usage économiquement mesuré (GPT-3.5) ; cache local des outputs LLM ; batch requests.
+
+
+2. Risque : tests sur matériel réel peuvent provoquer effets indésirables (arm, crash).
+
+Mitigation : privilégier SITL/MAVProxy ; verrouiller commandes dangereuses ; mise en place d’un kill-switch et protections hardware.
+
+
+3. Risque : délai pour obtenir modem matériel (Simpulse / DTC).
+
+Mitigation : développement et tests sur SITL + abstraction modem pour swap facile ;
+
+
+4. Risque : mapping incorrect entre spec LLM et API pymavlink (perte de temps).
+
+Mitigation : automatiser post-traitement, créer table de correspondance et tests unitaires pour chaque message.
+
+
+***** Points de décision / questions pour l’encadrant *****
+
+* Confirmation du modem qui sera utilisé (Simpulse SL200 déjà disponible, DTC BluSDR possible achat?) → impact sur interface radio.
+* Validation du périmètre « messages prioritaires » pour l’extraction (je propose : HEARTBEAT, COMMAND_LONG, REQUEST_DATA_STREAM, PARAM_GET/SET, MISSION_ITEM, MISSION_ACK, SET_MODE). Peux-tu valider/ajouter ?
+* Préférence sur LLM à privilégier côté coût/qualité (je recommande : GPT-4o pour extraction initiale, GPT-3.5 pour itérations).
+
+***** Remarques & notes personnelles *****
+
+* Le pipeline “LLM → JSON → pymavlink constructor → SITL test” est maintenant fonctionnel en mode prototype pour quelques messages. Ça prouve la faisabilité et pose une bonne fondation pour la phase d’implémentation du fuzzer guidé.
+* Petit progrès tangible : envoi / réception via SITL prouve la chaîne d’encodage/décodage. On est sur la bonne voie.
+
+***** Fichiers à déposer sur GitLab (Weekly Reports folder) *****
+
+* weekly_reports/weekly_report_2025-10-17.md (ce document)
+* docs/specs-extracted/HEARTBEAT.json (prototype)
+* docs/specs-extracted/COMMAND_LONG.json (prototype)
+* tools/spec_extractor/spec_extractor.py (prototype)
+* docs/quickstart.md
+* README.md (version améliorée committée)
