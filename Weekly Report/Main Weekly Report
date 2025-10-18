@@ -433,9 +433,4 @@ Mitigation : automatiser post-traitement, créer table de correspondance et test
 
 ***** Fichiers à déposer sur GitLab (Weekly Reports folder) *****
 
-* weekly_reports/weekly_report_2025-10-17.md (ce document)
-* docs/specs-extracted/HEARTBEAT.json (prototype)
-* docs/specs-extracted/COMMAND_LONG.json (prototype)
-* tools/spec_extractor/spec_extractor.py (prototype)
-* docs/quickstart.md
-* README.md (version améliorée committée)
+TO DO
