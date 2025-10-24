@@ -434,3 +434,51 @@ Mitigation : automatiser post-traitement, créer table de correspondance et test
 ***** Fichiers à déposer sur GitLab (Weekly Reports folder) *****
 
 TO DO
+
+*********** Troisième semaine : du 20/10 au 24/10 ***********
+
+**Avancement technique
+
+* 
+Point d'avancement avec l'encadrant : Réunion de validation technique avec M. Tanguy. Validation de l'approche méthodologique et des choix techniques pour l'intégration des LLM dans le processus de fuzzing. Accord sur la priorisation des messages MAVLink critiques (HEARTBEAT, COMMAND_LONG, SET_MODE).
+
+* 
+Schémas contextuels et théoriques :
+
+Finalisation du diagramme d'architecture globale du système de test (OTA + SITL)
+Création de diagrammes de séquence pour les flux de communication MAVLink
+Documentation des états du protocole et des transitions possibles
+
+
+* 
+Environnement de test :
+
+Configuration complète de l'environnement SITL (MAVProxy) pour les tests préliminaires
+Mise en place d'un drone virtuel avec ArduPilot pour valider les scénarios de base
+Préparation des scripts de base pour l'envoi de messages MAVLink
+
+
+* 
+Réorganisation du dépôt Gitlab :
+
+Restructuration des dossiers pour une meilleure séparation des responsabilités :
+
+/docs : Documentation technique et schémas
+/src : Code source du fuzzer
+/test : Scripts de test et environnements SITL
+/data : Spécifications MAVLink et résultats de tests
+
+
+Ajout d'un README.md détaillé avec les instructions d'installation et de configuration
+Création d'un fichier CONTRIBUTING.md pour guider les futures contributions
+
+
+
+Prochaines étapes (semaine du 27/10/2025)
+
+* Développement de l'extracteur de spécifications basé sur LLM
+* Implémentation de la génération de messages valides avec pymavlink
+* Préparation des premiers tests de fuzzing sur l'environnement SITL
+
+Problèmes rencontrés
+Aucun blocage majeur identifié. Quelques ajustements nécessaires dans la configuration de MAVProxy pour simuler correctement les comportements de l'autopilote.
