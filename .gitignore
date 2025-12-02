@@ -1,0 +1,17 @@
+# Ignorer l'environnement virtuel (trop lourd)
+venv/
+env/
+
+# Ignorer les fichiers compilés par Python
+__pycache__/
+*.pyc
+
+# Ignorer les fichiers systèmes inutiles
+.DS_Store
+
+# Ignorer les fichiers de logs (si ton fuzzer en génère beaucoup)
+*.log
+
+# Optionnel : Ignorer les gros fichiers XML s'ils sont téléchargés par le script
+# common.xml
+
