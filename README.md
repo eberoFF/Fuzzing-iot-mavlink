@@ -32,7 +32,7 @@ Le protocole cible est MAVLink, un protocole de communication utilisé pour les 
 
 1. Étendre les travaux existants : Reprendre et adapter le fuzzing radio existant pourBLE vers MAVLink.
 2. Implémenter des techniques de fuzzing guidées par IA : Intégrer des modèles LLM pour améliorer l'efficacité du fuzzing.
-3. Améliorer l'efficacité de détection des vulnérabilités : Preuve de koncepute de la nouvelle approche.
+3. Améliorer l'efficacité de détection des vulnérabilités : Preuve de concept de la nouvelle approche.
 4. Valider l'approche sur des cibles IoT réelles : Test sur des drones et leur infrastructure.
 
 ## Fonctionnalités Attendues
@@ -115,78 +115,6 @@ Afin de reproduire ce projet, installez les dépendances suivantes :
 
 ```bash
 # Exemple d'installation
-git clone https://forgens.univ-ubs.fr/gitlab/e2100011/pro2102j-fuzzing-de-pile-protocolaire-iot.git
+git clone [https://forgens.univ-ubs.fr/gitlab/e2100011/pro2102j-fuzzing-de-pile-protocolaire-iot.git](https://forgens.univ-ubs.fr/gitlab/e2100011/pro2102j-fuzzing-de-pile-protocolaire-iot.git)
 cd pro2102j-fuzzing-de-pile-protocolaire-iot
 pip install -r requirements.txt
-```
-
-# 📚 Fonctionnalités
-
-## Caractéristiques Principales
-
-1. Extraction Automatique de Spécifications : Analyse des documents de spécification MAVLink pour générer des structures de messages valides.
-2. Génération Intelligente de Cas de Test : Utilisation de LLM pour générer des seeds et des mutations.
-3. Gestion des États : Modélisation de la machine à états du protocole MAVLink.
-4. Guidage du Fuzzer : Utilisation de LLM pour sortir des plateaux d'états et explorer de nouvelles branches.
-5. Analyse des Réponses : Détection d'anomalies et de crashs.
-
-## Exemple de Cas de Test
-
-* Génération de messages MAVLink valides (ex: HEARTBEAT, COMMAND_LONG).
-* Injection de valeurs limite ou malformées pour tester la robustesse du système.
-
-
-# Limitations Connues
-
-* Couverture Limitée : Le projet se concentre actuellement sur une sous-partie du protocole MAVLink.
-* Performance : La génération de tests par LLM peut être coûteuse si non optimisée.
-* ** Dépendance Matérielle** : Nécessite un matériel spécifique (Raspberry Pi, modem MAVLink).
-
-
-# Perspectives d'Évolution
-
-1. Expansion Protocolaire : Étendre le projet à d'autres protocoles IoT.
-2. Optimisation des Performances : Améliorer l'efficacité du modèle LLM pour réduire les coûts.
-3. Intégration avec d'autres Outils : Intégrer le fuzzer avec des frameworks de sécurité existants.
-4. Support de Protocoles Chiffrés : Ajouter la prise en charge de protocoles sécurisés avec chiffrement AES.
-
-
-# Documentation et Ressources
-
-## Rapports et Documents
-
-* État de l'art existant
-* Spécifications techniques détaillées
-* Guide d'utilisation
-* Rapports hebdomadaires
-
-## Liens Utiles
-
-* Documentation MAVLink officielle
-* Guide de démarrage rapide pour ArduPilot
-* Référencement des Vulnérabilités CVE
-
-
-# Contribution
-
-## Comment Contribuer
-
-1. Forker le dépôt.
-2. Créer une branche (git checkout -b feature/ma-feature).
-3. Vítre des modifications.
-4. Pusher la branche et créer une Merge Request.
-
-
-# Licence
-
-Ce projet est protégé sous licence GPLv3 et réalisé dans le cadre académique de l'Université Bretagne Sud.
-
-# Contact
-
-* Étudiant : Lyam RYLEWSKI
-Email : rylewski.e2100011@etud.univ-ubs.fr
-* Encadrant : Prof. Philippe TANGUY
-Email : philippe.tanguy@univ-ubs.fr
-* Département : Cybersécurité des Systèmes Embarqués
-
-*Dernière mise à jour : 17 Octobre 2025*
