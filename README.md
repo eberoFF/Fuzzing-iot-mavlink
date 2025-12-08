@@ -1,120 +1,55 @@
-# Fuzzing de Pile Protocolaire IoT avec IA
+# PRO2102J - Fuzzing de Pile Protocolaire IoT guidé par IA (MAVLink)
 
-Projet de Master Cybersécurité des Systèmes Embarqués
-Encadrant : Philippe Tanguy
-Année académique : 2025-2026
+**Master Cybersécurité des Systèmes Embarqués | Université Bretagne Sud**
+* **Auteur :** Lyam Rylewski
+* **Encadrant :** Philippe Tanguy
+* **Année :** 2025-2026
 
-Table des Matières
+---
 
-* Description du Projet
-* Objectifs
-* Architecture Technique
-* Technologies et Outils Utilisés
-* Planification et Livrables
-* Installation et Utilisation
-* Fonctionnalités
-* Limitations Connues
-* Perspectives d'Évolution
-* Documentation et Ressources
-* Contribution
-* Licence
-* Contact
+## 📋 Description du Projet
 
+Ce projet vise à développer un **Fuzzer Intelligent** pour le protocole de communication de drones **MAVLink**. Contrairement aux fuzzers traditionnels (comme *4D-Fuzzer*) qui utilisent une génération aléatoire ("dumb fuzzing"), ce projet implémente une approche **"Smart Fuzzing" guidée par LLM** (inspirée par *LLMIF* et *ChatAFL*).
 
-# 📋 Description du Projet
+L'objectif est d'utiliser des modèles d'IA (GPT-4o) pour "comprendre" la spécification XML du protocole, générer des cas de tests contextuels, et détecter des vulnérabilités logiques dans les autopilotes (ArduPilot/PX4).
 
-Ce projet vise à étendre les travaux existants sur le fuzzing radio des objets connectés en intégrant des techniques d'Intelligence Artificielle (IA), plus particulièrement des Large Language Models (LLM), pour améliorer la génération de tests de fuzzing et la détection de vulnérabilités.
-Le protocole cible est MAVLink, un protocole de communication utilisé pour les drones. Ce projet s'appuie sur les travaux précédents réalisés sur le protocole Bluetooth Low Energy (BLE) et vise à adapter ces techniques à un nouveau contexte.
+## 🎯 Objectifs
 
-# 🎯 Objectifs
+1.  **Extraction de Spécifications :** Automatiser la conversion des fichiers `common.xml` MAVLink en une grammaire de fuzzing exploitable via LLM.
+2.  **Génération Intelligente :** Produire des scénarios d'attaques complexes (séquences d'états) que le fuzzing aléatoire ne trouve pas.
+3.  **Environnement Hybride :** * Validation logicielle sur simulateur (**Damn Vulnerable Drone** / SITL).
+    * Validation matérielle sur contrôleur de vol réel (**Pixhawk** + Modems **Simpulse/DTC**).
 
-## Objectifs Principaux
+## 🏗️ Architecture Technique
 
-1. Étendre les travaux existants : Reprendre et adapter le fuzzing radio existant pourBLE vers MAVLink.
-2. Implémenter des techniques de fuzzing guidées par IA : Intégrer des modèles LLM pour améliorer l'efficacité du fuzzing.
-3. Améliorer l'efficacité de détection des vulnérabilités : Preuve de concept de la nouvelle approche.
-4. Valider l'approche sur des cibles IoT réelles : Test sur des drones et leur infrastructure.
+Le système se décompose en trois blocs principaux :
 
-## Fonctionnalités Attendues
+1.  **Le Cerveau (LLM Processor) :** Analyse la documentation et génère des seeds valides (JSON).
+2.  **Le Fuzzer (Engine) :** Script Python utilisant `pymavlink` et `scapy` pour injecter les paquets. Il gère la connexion UDP (Simu) ou Série (Radio).
+3.  **La Cible (Target) :** * *Simulation :* Conteneurs Docker (ArduPilot SITL + Gazebo).
+    * *Matériel :* Pixhawk 2.4.8 via lien RF sécurisé (AES).
 
-* Génération intelligente de cas de test.
-* Guidage du fuzzer lors des plateaux d'états (state plateaus).
-* Analyse automatique des réponses pour détecter des anomalies.
-* Intégration de modèles LLM pour améliorer la couverture des tests.
+## 🛠️ Technologies et Outils
 
+| Catégorie | Outils Retenus | Rôle |
+| :--- | :--- | :--- |
+| **Protocole** | **MAVLink v1/v2** | Cible de l'analyse (Common & Ardupilot dialects) |
+| **IA / LLM** | **OpenAI GPT-4o / 3.5** | Extraction de specs et génération de mutations |
+| **Langages** | **Python 3.10+** | Développement du Fuzzer |
+| **Libs** | **Scapy, Pymavlink** | Manipulation de paquets bas niveau |
+| **Simu** | **Damn Vulnerable Drone** | Environnement de test (Docker/SITL) sûr |
+| **Hardware** | **Pixhawk, RPi 4** | Cible physique et Attaquant |
+| **Radio** | **Simpulse SL200 / DTC** | Liaison de données réelle (SDR) |
 
-# 🏗️ Architecture Technique
-Diagramme de Flux
-markdownDownloadCopy code+-----------------+       +-------------------+       +--------------------------+
-| Fuzzer         |       | Génération de     |       | Émission Radio          |
-| (Python/WHAD)  +-------+ Cas de Tests      |       | (MAVLink sur Modem)     |
-|                |       | (LLM/ChatGPT)     |       +-----------------------+
-+-----------------+       +-------------------+             |
-                             |                       |                           |
-                             v                       v                           v
-                   +--------------------------+  +-----------------------------+
-                   | Monitoring et Logging   |  | Analyse des Réponses       |
-                   +--------------------------+  +-----------------------------+
+## 🚀 Installation et Utilisation
 
-## Composants Clés
+### Pré-requis
+* Linux (Kali ou Ubuntu)
+* Docker & Docker Compose (pour le simulateur)
+* Clé API OpenAI (pour le module LLM)
 
-1. Fuzzer de Base : Implémenté en Python avec le framework WHAD.
-2. Modèle LLM : Utilisation de GPT-3.5-turbo pour l'extraction des spécifications et la génération de cas de test.
-3. Interface Radio : Modem DTC BluSDR ou Simpulse SL200 pour les communications MAVLink.
-4. Système d'Exploitation : Raspberry Pi OS ou Armbian.
-
-## Outils de Développement
-
-* Langages : Python, C, (éventuellement C++).
-* Frameworks : WHAD, Scapy, ESP-IDF.
-* Bibliothèques : pymavlink pour le parsing MAVLink.
-
-
-# 🛠️ Technologies et Outils Utilisés
-
-* Protocoles : MAVLink, Bluetooth Low Energy (BLE).
-* Modèles IA : OpenAI GPT-3.5-turbo et GPT-4o.
-* Matériel : Raspberry Pi, DTC BluSDR, Simpulse SL200, Pixhawk.
-* Logiciels : Python 3.9+, Scapy, AFL, ChatAFL, LLMIF.
-
-## Dépendances
-
-Les dépendances nécessaires sont listées dans le fichier requirements.txt et incluent :
-
-* pymavlink
-* beautifulsoup4
-* requests
-* fitz
-* scapy
-* git+https://github.com/openai/whisper.git
-
-
-# 📅 Planification et Livrables
-
-## Calendrier Prévisionnel
-
-- **L1** (18/10/2025) : Rapport intermédiaire avec spécifications
-- **L2** (03/11/2025) : Présentation intermédiaire
-- **L3** (19/12/2025) : Rapport final
-- **L4** (09/01/2026) : Présentation finale
-
-## Étapes Clés
-
-1. État de l'art et Spécifications (3 semaines).
-2. Conception du Fuzzer (3 semaines).
-3. Développement (4 semaines).
-4. Tests et Validation (2 semaines).
-5. Restitution Finale (2 semaines).
-
-
-# 🚀 Installation et Utilisation
-
-## Dépendances
-
-Afin de reproduire ce projet, installez les dépendances suivantes :
-
+### 1. Installation de l'environnement
 ```bash
-# Exemple d'installation
 git clone [https://forgens.univ-ubs.fr/gitlab/e2100011/pro2102j-fuzzing-de-pile-protocolaire-iot.git](https://forgens.univ-ubs.fr/gitlab/e2100011/pro2102j-fuzzing-de-pile-protocolaire-iot.git)
 cd pro2102j-fuzzing-de-pile-protocolaire-iot
 pip install -r requirements.txt
