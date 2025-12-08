@@ -3,7 +3,7 @@
 **Master Cybersécurité des Systèmes Embarqués | Université Bretagne Sud**
 * **Auteur :** Lyam Rylewski
 * **Encadrant :** Philippe Tanguy
-* **Année :** 2025-2026
+* **Année :** 2025
 
 ---
 
