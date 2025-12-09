@@ -18,7 +18,6 @@ L'objectif est d'utiliser des modèles d'IA (GPT-4o) pour "comprendre" la spéci
 1.  **Extraction de Spécifications :** Automatiser la conversion des fichiers `common.xml` MAVLink en une grammaire de fuzzing exploitable via LLM.
 2.  **Génération Intelligente :** Produire des scénarios d'attaques complexes (séquences d'états) que le fuzzing aléatoire ne trouve pas.
 3.  **Environnement Hybride :**
- 
     * Validation logicielle sur simulateur (**Damn Vulnerable Drone** / SITL).
     * Validation matérielle sur contrôleur de vol réel (**Pixhawk** + Modems **Simpulse/DTC**).
 
@@ -28,7 +27,8 @@ Le système se décompose en trois blocs principaux :
 
 1.  **Le Cerveau (LLM Processor) :** Analyse la documentation et génère des seeds valides (JSON).
 2.  **Le Fuzzer (Engine) :** Script Python utilisant `pymavlink` et `scapy` pour injecter les paquets. Il gère la connexion UDP (Simu) ou Série (Radio).
-3.  **La Cible (Target) :** * *Simulation :* Conteneurs Docker (ArduPilot SITL + Gazebo).
+3.  **La Cible (Target) :** 
+    * *Simulation :* Conteneurs Docker (ArduPilot SITL + Gazebo).
     * *Matériel :* Pixhawk 2.4.8 via lien RF sécurisé (AES).
 
 ## 🛠️ Technologies et Outils
