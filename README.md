@@ -17,7 +17,8 @@ L'objectif est d'utiliser des modèles d'IA (GPT-4o) pour "comprendre" la spéci
 
 1.  **Extraction de Spécifications :** Automatiser la conversion des fichiers `common.xml` MAVLink en une grammaire de fuzzing exploitable via LLM.
 2.  **Génération Intelligente :** Produire des scénarios d'attaques complexes (séquences d'états) que le fuzzing aléatoire ne trouve pas.
-3.  **Environnement Hybride :** 
+3.  **Environnement Hybride :**
+ 
     * Validation logicielle sur simulateur (**Damn Vulnerable Drone** / SITL).
     * Validation matérielle sur contrôleur de vol réel (**Pixhawk** + Modems **Simpulse/DTC**).
 
