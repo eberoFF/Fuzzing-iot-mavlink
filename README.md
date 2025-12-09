@@ -48,7 +48,6 @@ Le système se décompose en trois blocs principaux :
 ### Pré-requis
 * Linux (Kali ou Ubuntu)
 * Docker & Docker Compose (pour le simulateur)
-* Clé API OpenAI (pour le module LLM)
 
 ### 1. Installation de l'environnement
 ```bash
