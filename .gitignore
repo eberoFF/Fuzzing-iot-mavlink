@@ -15,3 +15,15 @@ __pycache__/
 # Optionnel : Ignorer les gros fichiers XML s'ils sont téléchargés par le script
 # common.xml
 
+# Ignorer l'environnement virtuel local
+venv/
+
+# Ignorer les outils externes téléchargés par le script
+external_tools/
+
+# Ignorer les fichiers temporaires Python
+__pycache__/
+*.pyc
+
+# Ignorer les logs de crash
+*.log
