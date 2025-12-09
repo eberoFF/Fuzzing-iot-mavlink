@@ -53,3 +53,4 @@ Le système se décompose en trois blocs principaux :
 git clone [https://forgens.univ-ubs.fr/gitlab/e2100011/pro2102j-fuzzing-de-pile-protocolaire-iot.git](https://forgens.univ-ubs.fr/gitlab/e2100011/pro2102j-fuzzing-de-pile-protocolaire-iot.git)
 cd pro2102j-fuzzing-de-pile-protocolaire-iot
 pip install -r requirements.txt
+./install_env.sh
