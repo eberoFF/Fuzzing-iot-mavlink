@@ -34,7 +34,7 @@ Le système se décompose en trois blocs principaux :
 | Catégorie | Outils Retenus | Rôle |
 | :--- | :--- | :--- |
 | **Protocole** | **MAVLink v1/v2** | Cible de l'analyse (Common & Ardupilot dialects) |
-| **IA / LLM** | **OpenAI GPT-4o / 3.5** | Extraction de specs et génération de mutations |
+| **IA / LLM** | **Llama (LLM home made** | Extraction de specs et génération de mutations |
 | **Langages** | **Python 3.10+** | Développement du Fuzzer |
 | **Libs** | **Scapy, Pymavlink** | Manipulation de paquets bas niveau |
 | **Simu** | **Damn Vulnerable Drone** | Environnement de test (Docker/SITL) sûr |
