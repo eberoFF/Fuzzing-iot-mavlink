@@ -8,7 +8,7 @@
 * Implémenter le module de mutation (`src/mutator.py`) exploitant les spécifications JSON.
 * Améliorer la robustesse du monitoring pour détecter les "hangs" (gels) du drone.
 
-## 🔨 Travaux Réalisés
+## 🔨 Travaux à ééaliser
 
 ### 1. Développement du Mutateur (`src/mutator.py`)
 J'ai développé une classe Python capable de prendre un message valide (Seed) et de lui appliquer des altérations ciblées basées sur les types de données extraits par le LLM :
