@@ -27,3 +27,7 @@ __pycache__/
 
 # Ignorer les logs de crash
 *.log
+
+.env
+.sqlite
+.db
