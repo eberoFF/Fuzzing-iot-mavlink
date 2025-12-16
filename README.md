@@ -7,51 +7,47 @@
 
 ---
 
-## 📋 Description du Projet
+## Description du Projet
 
-Ce projet vise à développer un **Fuzzer Intelligent** pour le protocole de communication de drones **MAVLink**. Contrairement aux fuzzers traditionnels (comme *4D-Fuzzer*) qui utilisent une génération aléatoire ("dumb fuzzing"), ce projet implémente une approche **"Smart Fuzzing" guidée par LLM** (inspirée par *LLMIF* et *ChatAFL*).
+Ce projet vise à développer un Fuzzer Intelligent pour le protocole de communication de drones MAVLink. Contrairement aux fuzzers traditionnels qui utilisent une génération aléatoire ("dumb fuzzing"), ce projet implémente une approche "Smart Fuzzing" guidée par Intelligence Artificielle Générative.
 
-L'objectif est d'utiliser des modèles d'IA (GPT-4o) pour "comprendre" la spécification XML du protocole, générer des cas de tests contextuels, et détecter des vulnérabilités logiques dans les autopilotes (ArduPilot/PX4).
+L'objectif est d'utiliser un LLM local (Llama 3.1) pour analyser la spécification XML du protocole, comprendre la sémantique des champs, et générer des vecteurs d'attaques contextuels (Edge cases, Type confusion, Buffer overflows) afin de détecter des vulnérabilités logiques dans les autopilotes.
 
-## 🎯 Objectifs
+## Objectifs
 
-1.  **Extraction de Spécifications :** Automatiser la conversion des fichiers `common.xml` MAVLink en une grammaire de fuzzing exploitable via LLM.
-2.  **Génération Intelligente :** Produire des scénarios d'attaques complexes (séquences d'états) que le fuzzing aléatoire ne trouve pas.
+1.  **Extraction de Spécifications :** Parsing des définitions `common.xml` MAVLink pour créer une grammaire structurée.
+2.  **Génération Intelligente (Smart Fuzzing) :** Utilisation de Llama 3.1 pour produire des mutations complexes que l'aléatoire pur ne peut atteindre.
 3.  **Environnement Hybride :**
-    * Validation logicielle sur simulateur (**Damn Vulnerable Drone** / SITL).
-    * Validation matérielle sur contrôleur de vol réel (**Pixhawk** + Modems **Simpulse/DTC**).
+    * Validation logicielle sur simulateur (SITL / Damn Vulnerable Drone).
+    * Architecture modulaire permettant le passage ultérieur sur cible matérielle.
 
-## 🏗️ Architecture Technique
+## Architecture Technique
 
 Le système se décompose en trois blocs principaux :
 
-1.  **Le Cerveau (LLM Processor) :** Analyse la documentation et génère des seeds valides (JSON).
-2.  **Le Fuzzer (Engine) :** Script Python utilisant `pymavlink` et `scapy` pour injecter les paquets. Il gère la connexion UDP (Simu) ou Série (Radio).
-3.  **La Cible (Target) :** 
-    * *Simulation :* Conteneurs Docker (ArduPilot SITL + Gazebo).
-    * *Matériel :* Pixhawk 2.4.8 via lien RF sécurisé (AES).
+1.  **Le Cerveau (AI Engine) :** Modèle Llama 3.1 hébergé localement via Ollama. Il reçoit des paquets valides et génère des variantes malveillantes.
+2.  **Le Fuzzer (Injection) :** Script Python utilisant `pymavlink` pour encapsuler les payloads générés et les injecter via UDP.
+3.  **La Cible (Target) :** Environnement de simulation ArduPilot SITL conteneurisé sous Docker.
 
-## 🛠️ Technologies et Outils
+## Technologies et Outils
 
 | Catégorie | Outils Retenus | Rôle |
 | :--- | :--- | :--- |
 | **Protocole** | **MAVLink v1/v2** | Cible de l'analyse (Common & Ardupilot dialects) |
-| **IA / LLM** | **Llama (LLM home made)** | Extraction de specs et génération de mutations |
-| **Langages** | **Python 3.10+** | Développement du Fuzzer |
-| **Libs** | **Scapy, Pymavlink** | Manipulation de paquets bas niveau |
-| **Simu** | **Damn Vulnerable Drone** | Environnement de test (Docker/SITL) sûr |
-| **Hardware** | **Pixhawk, RPi 4** | Cible physique et Attaquant |
-| **Radio** | **Simpulse SL200 / DTC** | Liaison de données réelle (SDR) |
+| **IA / LLM** | **Ollama + Llama 3.1** | Moteur de génération de mutations (Local, CPU-based) |
+| **Langage** | **Python 3.10+** | Orchestration, Parsing et Injection |
+| **Simulation** | **ArduPilot SITL** | Environnement de test sécurisé (Docker) |
 
-## 🚀 Installation et Utilisation
+## Installation et Utilisation
 
 ### Pré-requis
-* Linux (Kali ou Ubuntu)
-* Docker & Docker Compose (pour le simulateur)
+* Linux (Ubuntu 22.04/24.04 recommandé)
+* Docker & Docker Compose
+* Python 3.10+ avec `venv`
+* Ollama (pour l'exécution du modèle IA)
 
-### 1. Installation de l'environnement
+### Installation
 ```bash
 git clone [https://forgens.univ-ubs.fr/gitlab/e2100011/pro2102j-fuzzing-de-pile-protocolaire-iot.git](https://forgens.univ-ubs.fr/gitlab/e2100011/pro2102j-fuzzing-de-pile-protocolaire-iot.git)
 cd pro2102j-fuzzing-de-pile-protocolaire-iot
-pip install -r requirements.txt
 ./install_env.sh
