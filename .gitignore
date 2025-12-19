@@ -10,6 +10,7 @@ __pycache__/
 .DS_Store
 
 # Ignorer les fichiers de logs (si ton fuzzer en génère beaucoup)
+logs/
 *.log
 
 # Optionnel : Ignorer les gros fichiers XML s'ils sont téléchargés par le script
@@ -17,7 +18,7 @@ __pycache__/
 
 # Ignorer l'environnement virtuel local
 venv/
-
+.venv/
 # Ignorer les outils externes téléchargés par le script
 external_tools/
 
